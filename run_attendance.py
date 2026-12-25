@@ -36,7 +36,7 @@ def parse_args() -> argparse.Namespace:
 def load_model_and_labels() -> Tuple[cv2.face_LBPHFaceRecognizer, Dict[int, str]]:
     if not os.path.exists(config.MODEL_PATH) or not os.path.exists(config.LABELS_PATH):
         raise RuntimeError(
-            "Model or labels not found. Train the model first by running 'python train.py' after enrolling people."
+            "Model or labels not found. Enroll someone first with enroll.py, which also trains the model."
         )
 
     recognizer = cv2.face.LBPHFaceRecognizer_create()
