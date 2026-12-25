@@ -25,7 +25,11 @@ def load_training_data() -> Tuple[List[np.ndarray], List[int], Dict[str, int]]:
     labels: List[int] = []
     name_to_id: Dict[str, int] = {}
 
-    people = [d for d in os.listdir(config.DATASET_DIR) if os.path.isdir(os.path.join(config.DATASET_DIR, d))]
+    people = [
+        d
+        for d in os.listdir(config.DATASET_DIR)
+        if d != config.UNKNOWN_FOLDER and os.path.isdir(os.path.join(config.DATASET_DIR, d))
+    ]
     people.sort()
 
     next_id = 0
