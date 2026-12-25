@@ -5,6 +5,7 @@ from datetime import datetime
 # Directories
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATASET_DIR = os.path.join(BASE_DIR, "dataset")
+UNKNOWN_FOLDER = "_unknown"  # inside DATASET_DIR: faces waiting for review, never trained on
 MODELS_DIR = os.path.join(BASE_DIR, "models")
 ATTENDANCE_DIR = os.path.join(BASE_DIR, "attendance")
 DB_PATH = os.path.join(ATTENDANCE_DIR, "attendance.db")
