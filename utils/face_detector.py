@@ -51,8 +51,7 @@ class DnnFaceDetector:
         os.makedirs(os.path.dirname(proto_path), exist_ok=True)
         proto_url = "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/dnn/face_detector/deploy.prototxt"
         caffemodel_urls = [
-            "https://raw.githubusercontent.com/opencv/opencv_3rdparty/4.x/dnn_samples/face_detector/res10_300x300_ssd_iter_140000.caffemodel",
-            "https://raw.githubusercontent.com/opencv/opencv_3rdparty/master/dnn_samples/face_detector/res10_300x300_ssd_iter_140000.caffemodel",
+            "https://raw.githubusercontent.com/opencv/opencv_3rdparty/dnn_samples_face_detector_20170830/res10_300x300_ssd_iter_140000.caffemodel",
         ]
         urllib.request.urlretrieve(proto_url, proto_path)
         # Try mirrors for the caffemodel
