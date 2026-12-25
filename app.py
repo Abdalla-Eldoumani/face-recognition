@@ -494,7 +494,7 @@ class App(tb.Window):
 
         top = tb.Frame(f); top.pack(fill=X, **pad)
         tb.Label(top, text="Unknown faces folder:").pack(side=LEFT)
-        self.unknown_dir_label = tb.Label(top, text=os.path.abspath(os.path.join(config.DATASET_DIR, "_unknown")), bootstyle=SECONDARY)
+        self.unknown_dir_label = tb.Label(top, text=os.path.abspath(os.path.join(config.DATASET_DIR, config.UNKNOWN_FOLDER)), bootstyle=SECONDARY)
         self.unknown_dir_label.pack(side=LEFT, padx=8)
         tb.Button(top, text="Refresh", bootstyle=PRIMARY, command=self._refresh_unknowns).pack(side=RIGHT)
 
@@ -547,7 +547,7 @@ class App(tb.Window):
 
     def _refresh_unknowns(self):
         self.unknown_tree.delete(*self.unknown_tree.get_children())
-        unk_dir = os.path.join(config.DATASET_DIR, "_unknown")
+        unk_dir = os.path.join(config.DATASET_DIR, config.UNKNOWN_FOLDER)
         os.makedirs(unk_dir, exist_ok=True)
         try:
             items = [f for f in os.listdir(unk_dir) if os.path.isfile(os.path.join(unk_dir, f))]
@@ -562,7 +562,7 @@ class App(tb.Window):
         try:
             for d in os.listdir(config.DATASET_DIR):
                 p = os.path.join(config.DATASET_DIR, d)
-                if os.path.isdir(p) and d != "_unknown":
+                if os.path.isdir(p) and d != config.UNKNOWN_FOLDER:
                     people.append(d)
         except Exception:
             pass
@@ -574,7 +574,7 @@ class App(tb.Window):
     def _get_selected_unknown_paths(self) -> list[str]:
         sel = self.unknown_tree.selection()
         paths: list[str] = []
-        unk_dir = os.path.join(config.DATASET_DIR, "_unknown")
+        unk_dir = os.path.join(config.DATASET_DIR, config.UNKNOWN_FOLDER)
         for item in sel:
             filename = self.unknown_tree.item(item, "values")[0]
             paths.append(os.path.join(unk_dir, filename))
