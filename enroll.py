@@ -74,7 +74,7 @@ def enroll_from_camera(name: str, num_images: int, camera_index: int, delay: flo
             break
 
         faces = detector.detect(frame)
-        if len(faces) > 0:
+        if auto_snap and len(faces) > 0:
             (x, y, w, h) = sorted(faces, key=lambda r: r[2] * r[3], reverse=True)[0]
             if save_aligned_face(person_dir, frame, (x, y, w, h), f"{name.replace(' ', '_')}_{saved+1:03d}"):
                 saved += 1
@@ -93,6 +93,7 @@ def enroll_from_camera(name: str, num_images: int, camera_index: int, delay: flo
                 (x, y, w, h) = sorted(faces, key=lambda r: r[2] * r[3], reverse=True)[0]
                 if save_aligned_face(person_dir, frame, (x, y, w, h), f"{name.replace(' ', '_')}_{saved+1:03d}"):
                     saved += 1
+                    print(f"Saved {saved}/{num_images}")
 
     cap.release()
     cv2.destroyAllWindows()
