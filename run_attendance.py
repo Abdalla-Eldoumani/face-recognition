@@ -208,11 +208,11 @@ def main() -> None:
                     if (now_ts - last_save) >= 5.0:  # throttle unknown saves per track
                         unknown_last_saved_time[track_key] = now_ts
                         try:
-                            os.makedirs(os.path.join(config.DATASET_DIR, "_unknown"), exist_ok=True)
+                            os.makedirs(os.path.join(config.DATASET_DIR, config.UNKNOWN_FOLDER), exist_ok=True)
                             ts = int(now_ts * 1000)
                             crop = frame[max(0, y): y + h, max(0, x): x + w]
                             if crop.size != 0:
-                                save_path = os.path.join(config.DATASET_DIR, "_unknown", f"unknown_{ts}.jpg")
+                                save_path = os.path.join(config.DATASET_DIR, config.UNKNOWN_FOLDER, f"unknown_{ts}.jpg")
                                 cv2.imwrite(save_path, cv2.resize(crop, (config.FACE_SIZE, config.FACE_SIZE)))
                         except Exception:
                             pass
